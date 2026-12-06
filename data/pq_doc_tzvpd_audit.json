@@ -1,0 +1,172 @@
+{
+  "tzvpd": {
+    "BQ__q": {
+      "charge": 0,
+      "pbe_ha": -381.18308172953704,
+      "pbe_conv": true,
+      "b3lyp_ha": -381.64004681659696,
+      "b3lyp_conv": true,
+      "wall_sec": 40.7
+    },
+    "BQ__qh2": {
+      "charge": 0,
+      "pbe_ha": -382.4206746729716,
+      "pbe_conv": true,
+      "b3lyp_ha": -382.8867348180845,
+      "b3lyp_conv": true,
+      "wall_sec": 14.3
+    },
+    "BQ__qh_m": {
+      "charge": -1,
+      "pbe_ha": -381.9390522959429,
+      "pbe_conv": true,
+      "b3lyp_ha": -382.40082478080245,
+      "b3lyp_conv": true,
+      "wall_sec": 14.0
+    },
+    "Duroquinone__q": {
+      "charge": 0,
+      "pbe_ha": -538.3022829344442,
+      "pbe_conv": true,
+      "b3lyp_ha": -538.9950884822339,
+      "b3lyp_conv": true,
+      "wall_sec": 42.7
+    },
+    "Duroquinone__qh2": {
+      "charge": 0,
+      "pbe_ha": -539.5215942929249,
+      "pbe_conv": true,
+      "b3lyp_ha": -540.2251752410732,
+      "b3lyp_conv": true,
+      "wall_sec": 45.0
+    },
+    "Duroquinone__qh_m": {
+      "charge": -1,
+      "pbe_ha": -539.0350456214379,
+      "pbe_conv": true,
+      "b3lyp_ha": -539.7338257653703,
+      "b3lyp_conv": true,
+      "wall_sec": 46.3
+    },
+    "BQ_SO3__q": {
+      "charge": -1,
+      "pbe_ha": -1004.3613457832396,
+      "pbe_conv": true,
+      "b3lyp_ha": -1005.2078533071196,
+      "b3lyp_conv": true,
+      "wall_sec": 34.8
+    },
+    "BQ_SO3__qh2": {
+      "charge": -1,
+      "pbe_ha": -1005.6075027298141,
+      "pbe_conv": true,
+      "b3lyp_ha": -1006.4627208576392,
+      "b3lyp_conv": true,
+      "wall_sec": 32.0
+    },
+    "BQ_SO3__qh_m": {
+      "charge": -2,
+      "pbe_ha": -1005.118787507646,
+      "pbe_conv": true,
+      "b3lyp_ha": -1005.9711317009707,
+      "b3lyp_conv": true,
+      "wall_sec": 32.2
+    },
+    "PQ_SO3__q": {
+      "charge": -1,
+      "pbe_ha": -1122.1915312410229,
+      "pbe_conv": true,
+      "b3lyp_ha": -1123.2144849479946,
+      "b3lyp_conv": true,
+      "wall_sec": 66.8
+    },
+    "PQ_SO3__qh2": {
+      "charge": -1,
+      "pbe_ha": -1123.4315570465124,
+      "pbe_conv": true,
+      "b3lyp_ha": -1124.4645011746031,
+      "b3lyp_conv": true,
+      "wall_sec": 69.7
+    },
+    "PQ_SO3__qh_m": {
+      "charge": -2,
+      "pbe_ha": -1122.9282174506175,
+      "pbe_conv": true,
+      "b3lyp_ha": -1123.9575862595525,
+      "b3lyp_conv": true,
+      "wall_sec": 70.1
+    },
+    "PQ_CH2SO3__q": {
+      "charge": -1,
+      "pbe_ha": -1161.4764282230767,
+      "pbe_conv": true,
+      "b3lyp_ha": -1162.5600727783572,
+      "b3lyp_conv": true,
+      "wall_sec": 87.0
+    },
+    "PQ_CH2SO3__qh2": {
+      "charge": -1,
+      "pbe_ha": -1162.7102620032988,
+      "pbe_conv": true,
+      "b3lyp_ha": -1163.8052190108772,
+      "b3lyp_conv": true,
+      "wall_sec": 93.9
+    },
+    "PQ_CH2SO3__qh_m": {
+      "charge": -2,
+      "pbe_ha": -1162.2119911604016,
+      "pbe_conv": true,
+      "b3lyp_ha": -1163.302054622614,
+      "b3lyp_conv": true,
+      "wall_sec": 98.9
+    },
+    "PQ_C3H6SO3__q": {
+      "charge": -1,
+      "pbe_ha": -1240.0283702706347,
+      "pbe_conv": true,
+      "b3lyp_ha": -1241.2329400208027,
+      "b3lyp_conv": true,
+      "wall_sec": 136.1
+    },
+    "PQ_C3H6SO3__qh2": {
+      "charge": -1,
+      "pbe_ha": -1241.2487496424515,
+      "pbe_conv": true,
+      "b3lyp_ha": -1242.463876449566,
+      "b3lyp_conv": true,
+      "wall_sec": 132.4
+    },
+    "PQ_C3H6SO3__qh_m": {
+      "charge": -2,
+      "pbe_ha": -1240.7628618061194,
+      "pbe_conv": true,
+      "b3lyp_ha": -1241.973286691523,
+      "b3lyp_conv": true,
+      "wall_sec": 138.3
+    },
+    "PQ_C2H4NMe3__q": {
+      "charge": 1,
+      "pbe_ha": -751.141776810669,
+      "pbe_conv": true,
+      "b3lyp_ha": -752.1444316464755,
+      "b3lyp_conv": true,
+      "wall_sec": 130.4
+    },
+    "PQ_C2H4NMe3__qh2": {
+      "charge": 1,
+      "pbe_ha": -752.3642022381991,
+      "pbe_conv": true,
+      "b3lyp_ha": -753.3773732757039,
+      "b3lyp_conv": true,
+      "wall_sec": 144.2
+    },
+    "PQ_C2H4NMe3__qh_m": {
+      "charge": 0,
+      "pbe_ha": -751.8825932397463,
+      "pbe_conv": true,
+      "b3lyp_ha": -752.8901889814003,
+      "b3lyp_conv": true,
+      "wall_sec": 145.1
+    }
+  }
+}
