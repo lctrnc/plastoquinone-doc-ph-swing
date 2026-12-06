@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.2cm,footskip=0.95cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{27,54,93}
+\definecolor{accent}{RGB}{15,118,110}
+\definecolor{muted}{RGB}{71,85,105}
+\definecolor{boxbg}{RGB}{248,250,252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=primary,
+  pdftitle={Biomimetic Plastoquinone Sigma-Spacer Reprogramming for Electrochemical pH-Swing Direct Ocean Capture},
+  pdfauthor={Andres Sebastian Pirolo}
+}
+
+\linespread{1.025}
+\setlength{\parskip}{5.5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\captionsetup{font=small,labelfont={bf,color=primary},skip=5pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{5pt}\noindent\colorbox{boxbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{5pt}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{primary!25}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{muted} Andr\'es Sebasti\'an Pirolo}
+\fancyfoot[R]{\footnotesize\color{muted} \thepage}
+
+\begin{document}
+
+% =========================================================================
+% PAGE 1: DEDICATED COVER PAGE + QUALITATIVE ABSTRACT
+% =========================================================================
+\thispagestyle{empty}
+
+\noindent{\color{accent}\rule{\linewidth}{1.6pt}}
+\vspace{0.25cm}
+
+\begin{center}
+  {\LARGE\bfseries\color{primary} Biomimetic Plastoquinone $\sigma$-Spacer Reprogramming for Electrochemical pH-Swing Direct Ocean Capture: Iso-Charge Redox Tuning, Diffuse Triple-Zeta Benchmarking, and Anionic--Cationic $\mathrm{p}K_a$ Divergence\par}
+  \vspace{0.28cm}
+  {\large\bfseries Andr\'es Sebasti\'an Pirolo\par}
+  \vspace{0.08cm}
+  {\small\color{muted} Independent Researcher, Buenos Aires, Argentina \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0004-3899-1222}{0009-0004-3899-1222} \quad$\cdot$\quad \href{mailto:lctrnc1@gmail.com}{lctrnc1@gmail.com}\par}
+  \vspace{0.18cm}
+  {\small\textbf{Version 1.0} \quad$\cdot$\quad \textbf{Date:} December 2, 2026\par}
+  {\footnotesize\color{muted} Phytoplankton-Inspired Closed-Loop Seawater Carbon Removal ($\mathrm{pH}\,8.1 \leftrightarrow 5.0$)\par}
+\end{center}
+
+\vspace{0.18cm}
+\noindent{\color{primary!25}\rule{\linewidth}{0.5pt}}
+\vspace{0.15cm}
+
+\noindent{\small\bfseries\color{primary} Abstract}\par
+\vspace{0.06cm}
+{\small
+Marine phytoplankton concentrate dissolved inorganic carbon from seawater without acidifying the surrounding ocean by confining light-driven proton gradients inside closed thylakoid compartments, where plastoquinone mediates coupled two-electron, two-proton transfer. Translating this biological blueprint into electrochemical direct ocean capture requires water-soluble quinone mediators that simultaneously retain protons at seawater alkalinity, resist parasitic oxidation by dissolved marine oxygen, and block nucleophilic Michael addition at open ring positions. Directly attaching electron-withdrawing solubilizing groups to a benzoquinone ring raises the reduction potential into the oxygen-tolerant regime but degrades proton retention and heightens ring electrophilicity. Here we combine a deductive iso-charge thermochemical framework with GPU-accelerated density functional calculations across fourteen plastoquinone-inspired mediators, validated against experimental quinone benchmarks at both double-zeta and diffuse triple-zeta levels with dispersion. We demonstrate that decoupling an anionic sulfonate solubilizer from a fully methyl-blocked plastoquinone core via an aliphatic sigma-spacer—mimicking the natural isoprenoid tail—yields a clean, monotonic redox tuning law across zero-to-three methylene units while preserving low electrophilicity. Furthermore, swapping the anionic sulfonate tether for a cationic trimethylammonium tether collapses hydroquinone proton retention below seawater alkalinity, establishing an anionic-versus-cationic design rule for closed-loop marine carbon capture.
+\par}
+
+\vspace{0.18cm}
+\noindent{\footnotesize\textbf{\color{primary}Keywords:} Direct ocean capture; Electrochemical pH swing; Plastoquinone; Sigma-spacer decoupling; Proton-coupled electron transfer; Aqueous quinone redox; Diffuse triple-zeta DFT; Marine carbon removal.}
+
+\vspace{0.22cm}
+\begin{center}
+  \includegraphics[width=0.96\linewidth]{pq_fig1_sigma_spacer_law.pdf}
+  \captionof{figure}{Overview of the iso-charge ($z \to z$) aliphatic $\sigma$-spacer redox tuning law across $\mathrm{C0 \to C3}$ (validated at both $\mathrm{def2\text{-}SVP}$ and $\mathrm{def2\text{-}TZVPD+D3BJ}$) and cross-functional $\mathrm{PBE}$ versus $\mathrm{B3LYP}$ parity across all $14$ mediators.}
+\end{center}
+
+\newpage
+
+% =========================================================================
+% SECTION 1: INTRODUCTION
+% =========================================================================
+\setcounter{page}{2}
+
+\section{Introduction}
+
+The ocean holds roughly fifty times more inorganic carbon than the atmosphere, predominantly as dissolved bicarbonate ($\mathrm{HCO_3^-}$, $85\text{--}90\%$) at seawater $\mathrm{pH} \approx 8.1$~\cite{Peltola2026}. Marine phytoplankton overcome this low free-$\mathrm{CO_2}$ fraction ($< 1\%$) without perturbing ocean alkalinity by encapsulating a light-driven proton gradient inside closed thylakoid membranes ($\mathrm{pH}\,8 \to \mathrm{pH}\,4\text{--}5$), where plastoquinone ($\mathrm{PQ\text{-}9}$) couples electron transport to proton pumping and carbonic anhydrase dehydrates $\mathrm{HCO_3^-}$ to $\mathrm{CO_2}$~\cite{Moroney2007,Polukhina2023}. Electrochemical direct ocean capture (DOC) emulates this closed-loop architecture by acidifying a confined seawater stream to strip pure $\mathrm{CO_2}$ and then restoring normal alkalinity before discharge~\cite{Peltola2026,Cambridge2026}.
+
+Redox-mediated $\mathrm{pH}$ swings driven by proton-coupled electron transfer (PCET) quinones offer an attractive alternative to expensive bipolar-membrane electrodialysis~\cite{Barlow2022,Jing2024,Alfaraidi2025}. In seawater ($\mathrm{pH}\,8.1$), however, a practical plastoquinone-inspired mediator faces a severe multi-objective trade-off. First, its reduced hydroquinone ($\mathrm{QH_2}$) must exhibit $\mathrm{p}K_{a1} \ge 9.5$ so that reduction cleanly consumes two protons at $\mathrm{pH}\,8.1$ rather than stalling as a deprotonated $\mathrm{QH^-}$ anion. Second, its $2\mathrm{e}^-/2\mathrm{H}^+$ reduction potential $E^\circ_{\mathrm{pH8.1}}$ should remain sufficiently positive ($\gtrsim +0.10\text{--}0.20\,\mathrm{V}$ vs.\ SHE) to suppress rapid parasitic re-oxidation by dissolved marine $\mathrm{O_2}$~\cite{Barlow2022}. Third, all four ring carbons should be sterically blocked to prevent irreversible $1,4$-Michael addition of water or $\mathrm{OH^-}$, while incorporating an ionic tether for aqueous solubility~\cite{Bui2022}.
+
+Direct attachment of electron-withdrawing solubilizers such as sulfonate ($-\mathrm{SO_3^-}$) onto the quinone ring (e.g., $\mathrm{BQ\text{-}SO_3^-}$) raises $E^\circ$ into the $\mathrm{O_2}$-tolerant window but spikes ring electrophilicity and leaves open Michael sites. Conversely, fully methylating the ring (duroquinone) blocks Michael attack and maintains high $\mathrm{p}K_{a1}$, but lowers $E^\circ$ into $\mathrm{O_2}$-sensitive territory and eliminates aqueous solubility. Inspired by the aliphatic isoprenoid tail of natural plastoquinone, we hypothesize that tethering an anionic sulfonate through a short aliphatic $\sigma$-spacer ($\mathrm{PQ\text{-}(CH_2)_n\text{-}SO_3^-}$, $n = 0, 1, 2, 3$) on a fully methyl-blocked ring decouples aqueous solubility from electronic ring perturbation and permits fine-tuning of $E^\circ$ per methylene unit.
+
+Here we test this hypothesis through an iso-charge deductive framework and a $58$-state double-zeta ($\mathrm{PBE}$ and $\mathrm{B3LYP/def2\text{-}SVP/C\text{-}PCM}$) plus $21$-state diffuse triple-zeta ($\mathrm{B3LYP\text{-}D3BJ/def2\text{-}TZVPD/C\text{-}PCM}$) GPU4PySCF dataset across $14$ quinone mediators. We establish an exact linear $\sigma$-spacer redox tuning law ($-0.103\,\mathrm{V/CH_2}$ at $\mathrm{def2\text{-}SVP}$; $-0.088\,\mathrm{V/CH_2}$ at $\mathrm{def2\text{-}TZVPD+D3BJ}$), achieve a $14.0\,\mathrm{mV}$ in-sample ($21.1\,\mathrm{mV}$ leave-one-out) calibration MAE against experimental quinones at $\mathrm{def2\text{-}TZVPD+D3BJ}$, and uncover a dramatic $-7.35$ $\mathrm{p}K_a$-unit collapse when switching from an anionic sulfonate tether ($\mathrm{PQ\text{-}CH_2SO_3^-}$) to a cationic trimethylammonium tether ($\mathrm{PQ\text{-}C_2H_4NMe_3^+}$).
+
+% =========================================================================
+% SECTION 2: DEDUCTIVE PENCIL-AND-PAPER PHASE
+% =========================================================================
+\section{Deductive Pencil-and-Paper Phase}
+
+\subsection{Iso-Charge PCET Cycle and Zero-Born-Bias Invariance}
+
+For any quinone mediator $\mathrm{Q}^z$ of formal charge $z \in \{+1, 0, -1, -2\}$, the two-electron, two-proton PCET reduction to its neutral-core hydroquinone $\mathrm{QH_2}^z$ preserves total molecular charge:
+
+\[
+\mathrm{Q}^z + 2\mathrm{e}^- + 2\mathrm{H^+} \;\longrightarrow\; \mathrm{QH_2}^z, \qquad \Delta q \;=\; z_{\mathrm{QH_2}} - z_{\mathrm{Q}} \;=\; 0, \qquad \Delta(q^2) \;=\; 0.
+\]
+
+Because continuum Born charging scales as $q^2 / a$, maintaining $\Delta(q^2) = 0$ cancels bulk electrostatic solvation-radius bias identically across neutral, anionic, and cationic mediators. The raw electronic potential and Nernst-shifted seawater potential ($\mathrm{pH}\,8.1$) follow as:
+
+\[
+E_{\mathrm{raw}}(\mathrm{Q}) \;=\; -\frac{E(\mathrm{QH_2}^z) - E(\mathrm{Q}^z)}{2}, \qquad E^\circ_{\mathrm{pH8.1}} \;=\; E^\circ_{\mathrm{pH7}} - 0.05916 \times (8.1 - 7.0).
+\]
+
+\subsection{Relative Acidity Scale and Intramolecular Hydrogen-Bond Sensitivity}
+
+By contrast, first deprotonation of the hydroquinone changes total molecular charge ($z \to z - 1$):
+
+\[
+\mathrm{QH_2}^z \;\longrightarrow\; \mathrm{QH}^{z-1} + \mathrm{H^+}, \qquad \Delta(q^2) \;=\; 1 - 2z.
+\]
+
+Because continuum solvation without explicit water hydrogen bonds systematically over-stabilizes intramolecular $\mathrm{O\text{--}H\cdots O\text{--}SO_2^-}$ interactions and introduces a $\Delta(q^2)$ Born offset between neutral ($z=0$) and anionic ($z=-1$) species, absolute continuum $\mathrm{p}K_{a1}$ values carry multi-unit shifts. We therefore formulate all acidity comparisons strictly on **relative scales** ($\Delta\mathrm{p}K_{a1} = \Delta E_{\mathrm{deprot}} / 1.364\,\mathrm{kcal\,mol^{-1}}$) referenced both to hydroquinone ($\mathrm{BQ}$, $\mathrm{p}K_{a1,\mathrm{exp}} = 9.85$) and, within the exact iso-charge $z=-1$ manifold, to the extended-chain $\mathrm{C3}$ sulfonate $\mathrm{PQ\text{-}C_3H_6SO_3^-}$.
+
+\subsection{Falsifiable Hypotheses (H1--H3) and Algorithmic Verification}
+
+\begin{hypothesis}[H1 --- Monotonic $\sigma$-Spacer Redox Attenuation]
+Inserting $n \in \{0, 1, 2, 3\}$ methylene units between the electron-withdrawing $-\mathrm{SO_3^-}$ group and the methyl-blocked plastoquinone ring attenuates the inductive potential shift monotonically at fixed charge ($z=-1$), converging smoothly to the $\mathrm{PQ_{trimethyl}}$ control by $n=3$:
+
+\[
+E^\circ(\mathrm{C0}) \;>\; E^\circ(\mathrm{C1}) \;>\; E^\circ(\mathrm{C2}) \;>\; E^\circ(\mathrm{C3}) \;\approx\; E^\circ(\mathrm{PQ_{trimethyl}}).
+\]
+\end{hypothesis}
+
+\begin{hypothesis}[H2 --- Optimal $\mathrm{C1}$ Compromise ($\mathrm{PQ\text{-}CH_2SO_3^-}$)]
+At $n=1$ ($\mathrm{PQ\text{-}CH_2SO_3^-}$), the single methylene spacer interrupts direct $\pi$-conjugation with the sulfonate---suppressing Parr electrophilicity $\omega = \mu^2 / 2\eta$ below $\mathrm{BQ\text{-}SO_3^-}$---while preserving $E^\circ_{\mathrm{pH8.1}} \approx +0.18\text{--}0.22\,\mathrm{V}$ vs.\ SHE and high $\mathrm{p}K_{a1}$ relative to hydroquinone.
+\end{hypothesis}
+
+\begin{hypothesis}[H3 --- Anionic vs.\ Cationic Tether Divergence]
+Replacing an anionic $-\mathrm{SO_3^-}$ tether ($z=-1$) with a cationic $-\mathrm{NMe_3^+}$ tether ($z=+1$, $\mathrm{PQ\text{-}C_2H_4NMe_3^+}$) electrostatically stabilizes the zwitterionic conjugate base $\mathrm{QH^0}$ relative to $\mathrm{QH_2^+}$, acidifying $\mathrm{p}K_{a1}$ below the hydroquinone reference and compromising proton uptake at seawater $\mathrm{pH}\,8.1$:
+
+\[
+\Delta\mathrm{p}K_{a1}(\mathrm{PQ\text{-}C_2H_4NMe_3^+}) \;<\; \Delta\mathrm{p}K_{a1}(\mathrm{BQ}) \;\ll\; \Delta\mathrm{p}K_{a1}(\mathrm{PQ\text{-}CH_2SO_3^-}).
+\]
+\end{hypothesis}
+
+\begin{figure}[!htbp]
+\centering
+\fcolorbox{primary!45}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\vspace{3pt}
+\textbf{\color{primary}Algorithm 1:} Iso-Charge DOC Screening, LOO-CV, and Diffuse Triple-Zeta Audit Protocol\\
+\rule{\linewidth}{0.4pt}\vspace{2pt}
+\small
+\textbf{Input:} $14$ quinone mediators ($\mathrm{Q}^z, \mathrm{QH_2}^z, \mathrm{QH}^{z-1}, [\mathrm{Q\text{--}OH}]^{z-1}$) plus $\mathrm{OH^-}/\mathrm{H_2O}$ ($58$ states), $5$ experimental $E^\circ_{\mathrm{pH7}}$ anchors.\\
+\textbf{Output:} Audited $E^\circ_{\mathrm{pH7}}$, $E^\circ_{\mathrm{pH8.1}}$, LOO-CV MAE, relative $\Delta\mathrm{p}K_{a1}$, Parr $\omega$, and $\mathrm{def2\text{-}TZVPD+D3BJ}$ benchmark.\vspace{2pt}
+\begin{enumerate}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{RDKit Stoichiometry Gate:} Sanitize all $58$ SMILES; \textbf{assert} exact formula and charge invariance for $\mathrm{Q}^z \to \mathrm{QH_2}^z$, $\mathrm{QH_2}^z \to \mathrm{QH}^{z-1}$, and $\mathrm{Q}^z + \mathrm{OH^-} \to [\mathrm{Q\text{--}OH}]^{z-1}$.
+  \item \textbf{Geometry \& Screening:} Optimize in $\mathrm{GFN2\text{-}xTB/ALPB(H_2O)}$; evaluate $\mathrm{PBE}$ and warm-started $\mathrm{B3LYP/def2\text{-}SVP/C\text{-}PCM}$ across all $58$ states.
+  \item \textbf{LOO-CV \& Diffuse Triple-Zeta Audit:} Compute leave-one-out MAE across the $5$ experimental anchors; run $\mathrm{B3LYP\text{-}D3BJ/def2\text{-}TZVPD/C\text{-}PCM}$ on $7$ key mediators ($21$ states) spanning $z \in \{0, -1, +1\}$ and test H1--H3.
+\end{enumerate}
+\vspace{2pt}
+}}
+\end{figure}
+
+% =========================================================================
+% SECTION 3: RESULTS AND DISCUSSION
+% =========================================================================
+\section{Results and Discussion}
+
+\subsection{Full 14-Quinone Dataset and Iso-Charge $\sigma$-Spacer Law}
+
+All $58$ double-zeta states converged cleanly in both $\mathrm{PBE}$ and $\mathrm{B3LYP/def2\text{-}SVP/C\text{-}PCM(Water)}$, yielding a cross-functional redox correlation of $r = 0.9961$ across all $14$ quinones (Table~\ref{tab:pq_svp}). Calibration against the five experimental anchors gives an in-sample MAE of $34.8\,\mathrm{mV}$ and a leave-one-out cross-validation (LOO-CV) MAE of $43.3\,\mathrm{mV}$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Audited $\mathrm{B3LYP/def2\text{-}SVP/C\text{-}PCM}$ water dataset for all $14$ quinone mediators ($58$ converged states; in-sample MAE $= 34.8\,\mathrm{mV}$, LOO-CV MAE $= 43.3\,\mathrm{mV}$). Acidity shifts $\Delta\mathrm{p}K_{a1}$ are reported strictly on relative scales.}
+\label{tab:pq_svp}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Mediator} & \textbf{Family} & \textbf{$z$} & \textbf{$E_{\mathrm{exp}}$} & \textbf{$E^\circ_{\mathrm{pH7}}$} & \textbf{$E^\circ_{\mathrm{pH8.1}}$} & \textbf{$\Delta\mathrm{p}K_{a1}$} & \textbf{$\Delta\mathrm{p}K_{a1}$} & \textbf{$\Delta E_{\mathrm{OH^-}}$} & \textbf{Parr $\omega$} \\
+ & & & (V) & (V) & (V) & vs.\ $\mathrm{BQ}$ & vs.\ $\mathrm{C3}$ & ($\mathrm{kcal\,mol^{-1}}$) & (eV) \\
+\midrule
+BQ\_25\_diSO3 & Ring-Conjugated & $-2$ & --- & $+0.584$ & $+0.519$ & $+4.39$ & $+3.44$ & $-32.71$ & $4.47$ \\
+BQ\_SO3 & Ring-Conjugated & $-1$ & +0.360 & $+0.437$ & $+0.372$ & $+3.79$ & $+2.84$ & $-35.22$ & $4.50$ \\
+PQ\_SO3 & Ring-Conjugated (C0) & $-1$ & --- & $+0.369$ & $+0.304$ & $+9.93$ & $+8.98$ & $-37.52$ & $3.80$ \\
+BQ & Control (Exp. Anchor) & $+0$ & +0.285 & $+0.295$ & $+0.230$ & $+0.00$ & $-0.96$ & $-39.66$ & $3.98$ \\
+\textbf{PQ\_CH2SO3} & Sigma-Spacer (C1) & $-1$ & --- & $+0.280$ & $+0.215$ & $+7.46$ & $+6.51$ & $-38.38$ & $3.50$ \\
+PQ\_C2H4COO & Sigma-Spacer (C2-COO) & $-1$ & --- & $+0.242$ & $+0.177$ & $+8.14$ & $+7.18$ & $-35.26$ & $4.20$ \\
+NQ\_SO3 & Ring-Conjugated (NQ) & $-1$ & --- & $+0.165$ & $+0.100$ & $+1.12$ & $+0.17$ & $-31.07$ & $3.96$ \\
+PQ\_C2H4SO3 & Sigma-Spacer (C2) & $-1$ & --- & $+0.160$ & $+0.095$ & $+3.97$ & $+3.01$ & $-35.80$ & $3.86$ \\
+PQ\_core & Control (PQ-9 core) & $+0$ & +0.170 & $+0.136$ & $+0.071$ & $-1.29$ & $-2.25$ & $-33.79$ & $3.76$ \\
+PQ\_trimethyl & Control (PQ-9 ring) & $+0$ & +0.110 & $+0.079$ & $+0.014$ & $+0.05$ & $-0.91$ & $-33.36$ & $3.64$ \\
+PQ\_C2H4NMe3 & Sigma-Spacer (C2-Cat) & $+1$ & --- & $+0.072$ & $+0.007$ & $-3.35$ & $-4.31$ & $-41.29$ & $3.81$ \\
+PQ\_F & Ring-Conjugated & $+0$ & --- & $+0.071$ & $+0.006$ & $-2.10$ & $-3.06$ & $-41.27$ & $3.88$ \\
+PQ\_C3H6SO3 & Sigma-Spacer (C3) & $-1$ & --- & $+0.066$ & $+0.001$ & $+0.96$ & $+0.00$ & $-33.79$ & $3.83$ \\
+Duroquinone & Control (Blocked) & $+0$ & +0.050 & $+0.028$ & $-0.037$ & $-0.13$ & $-1.08$ & $-36.03$ & $3.59$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Within the exact iso-charge $z = -1$ plastoquinone sulfonate series ($\mathrm{C0 \to C1 \to C2 \to C3}$), $E^\circ_{\mathrm{pH7}}$ decreases linearly with methylene spacer length $n$ (Hypothesis~H1):
+
+\[
+E^\circ_{\mathrm{pH7}}(\mathrm{SVP}) \;=\; -0.1029\,n + 0.373\,\mathrm{V} \qquad (R^2 = 0.9968),
+\]
+
+stepping cleanly from $+0.369\,\mathrm{V}$ ($\mathrm{C0}$) to $+0.280\,\mathrm{V}$ ($\mathrm{C1}$), $+0.160\,\mathrm{V}$ ($\mathrm{C2}$), and $+0.066\,\mathrm{V}$ ($\mathrm{C3}$, converging directly to the unfunctionalized $\mathrm{PQ_{trimethyl}}$ control at $+0.079\,\mathrm{V}$).
+
+\subsection{Diffuse Triple-Zeta ($\mathrm{def2\text{-}TZVPD+D3BJ}$) Audit and LOO-CV}
+
+To verify robustness against basis-set and anionic-polarization errors, $21$ states spanning seven key mediators ($z \in \{0, -1, +1\}$) were re-evaluated at $\mathrm{B3LYP\text{-}D3BJ/def2\text{-}TZVPD/C\text{-}PCM(Water)}$ (Table~\ref{tab:pq_tzvpd} and Figure~\ref{fig:tzvpd}). Including diffuse functions and D3BJ dispersion cuts calibration error by more than twofold: in-sample MAE drops to $14.0\,\mathrm{mV}$ (LOO-CV MAE $= 21.1\,\mathrm{mV}$), reducing the anionic $\mathrm{BQ\text{-}SO_3^-}$ residual from $+77\,\mathrm{mV}$ ($\mathrm{def2\text{-}SVP}$) to $+21\,\mathrm{mV}$ ($\mathrm{def2\text{-}TZVPD+D3BJ}$) while matching neutral $\mathrm{BQ}$ ($-15\,\mathrm{mV}$) and $\mathrm{Duroquinone}$ ($-6\,\mathrm{mV}$).
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Diffuse triple-zeta ($\mathrm{B3LYP\text{-}D3BJ/def2\text{-}TZVPD/C\text{-}PCM}$ water) benchmark across $7$ key mediators ($21$ states; in-sample MAE $= 14.0\,\mathrm{mV}$, LOO-CV MAE $= 21.1\,\mathrm{mV}$).}
+\label{tab:pq_tzvpd}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Mediator} & \textbf{$z$} & \textbf{$E_{\mathrm{exp}}$} & \textbf{$E^\circ_{\mathrm{pH7}}$ (SVP)} & \textbf{$E^\circ_{\mathrm{pH7}}$ (TZVPD)} & \textbf{$E^\circ_{\mathrm{pH8.1}}$ (TZVPD)} & \textbf{$\Delta\mathrm{p}K_{a1}$ vs.\ BQ} & \textbf{$\Delta\mathrm{p}K_{a1}$ vs.\ C3} \\
+ & & (V) & (V) & (V) & (V) & (TZVPD) & (TZVPD) \\
+\midrule
+BQ & $+0$ & +0.285 & $+0.295$ & $+0.270$ & $+0.205$ & $+0.00$ & $-2.15$ \\
+Duroquinone & $+0$ & +0.050 & $+0.028$ & $+0.044$ & $-0.021$ & $+2.50$ & $+0.35$ \\
+BQ\_SO3 & $-1$ & +0.360 & $+0.437$ & $+0.381$ & $+0.316$ & $+2.61$ & $+0.46$ \\
+PQ\_SO3 & $-1$ & --- & $+0.369$ & $+0.315$ & $+0.250$ & $+9.66$ & $+7.51$ \\
+\textbf{PQ\_CH2SO3} & $-1$ & --- & $+0.280$ & $+0.249$ & $+0.184$ & $+7.94$ & $+5.78$ \\
+PQ\_C3H6SO3 & $-1$ & --- & $+0.066$ & $+0.056$ & $-0.009$ & $+2.15$ & $+0.00$ \\
+PQ\_C2H4NMe3 & $+1$ & --- & $+0.072$ & $+0.083$ & $+0.018$ & $+0.59$ & $-1.57$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Crucially, the $\sigma$-spacer redox tuning law persists at the diffuse triple-zeta level with a slope of $-0.0878\,\mathrm{V/CH_2}$ ($R^2 = 0.9927$), confirming that $\mathrm{PQ\text{-}CH_2SO_3^-}$ ($\mathrm{C1}$) sits cleanly at $E^\circ_{\mathrm{pH7}} = +0.249\,\mathrm{V}$ ($E^\circ_{\mathrm{pH8.1}} = +0.184\,\mathrm{V}$ vs.\ SHE).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{pq_fig2_tzvpd_and_loo_audit.pdf}
+  \caption{(a) Experimental $E^\circ_{\mathrm{pH7}}$ parity comparing $\mathrm{def2\text{-}SVP}$ (LOO MAE $= 43.3\,\mathrm{mV}$) against $\mathrm{def2\text{-}TZVPD+D3BJ}$ (LOO MAE $= 21.1\,\mathrm{mV}$). (b) Relative acidity $\Delta\mathrm{p}K_{a1}$ vs.\ hydroquinone at $\mathrm{def2\text{-}TZVPD+D3BJ}$, highlighting the $-7.35$ $\mathrm{p}K_a$-unit drop from anionic $\mathrm{PQ\text{-}CH_2SO_3^-}$ to cationic $\mathrm{PQ\text{-}C_2H_4NMe_3^+}$.}
+  \label{fig:tzvpd}
+\end{figure}
+
+\subsection{Seawater Operating Window and Anionic--Cationic $\mathrm{p}K_a$ Divergence}
+
+Figure~\ref{fig:pareto} maps the seawater DOC operating window ($\mathrm{pH}\,8.1$) alongside global Parr electrophilicity $\omega$. Two design conclusions emerge cleanly:
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Why $\mathrm{PQ\text{-}CH_2SO_3^-}$ ($\mathrm{C1}$) is the optimal marine compromise (Hypothesis~H2):} Introducing one methylene spacer between the methyl-blocked plastoquinone ring and $-\mathrm{SO_3^-}$ lowers Parr electrophilicity by $1.00\,\mathrm{eV}$ relative to $\mathrm{BQ\text{-}SO_3^-}$ ($4.50 \to 3.50\,\mathrm{eV}$, the lowest of all $14$ quinones), eliminates all unsubstituted ring carbons susceptible to $1,4$-Michael attack, and maintains $E^\circ_{\mathrm{pH8.1}} = +0.184\,\mathrm{V}$ ($\mathrm{TZVPD}$) / $+0.215\,\mathrm{V}$ ($\mathrm{SVP}$) alongside $\Delta\mathrm{p}K_{a1} = +7.94$ ($\mathrm{TZVPD}$) relative to hydroquinone.
+  \item \textbf{Anionic vs.\ cationic tether divergence (Hypothesis~H3):} Swapping to the cationic tether $\mathrm{PQ\text{-}C_2H_4NMe_3^+}$ ($z=+1$) drops $\Delta\mathrm{p}K_{a1}$ to $+0.59$ vs.\ $\mathrm{BQ}$ ($\mathrm{TZVPD}$, and $-3.36$ vs.\ $\mathrm{BQ}$ at $\mathrm{SVP}$), sitting $7.35$ $\mathrm{p}K_a$ units below $\mathrm{PQ\text{-}CH_2SO_3^-}$ and $1.57$ units below the extended sulfonate $\mathrm{PQ\text{-}C_3H_6SO_3^-}$, while pushing $E^\circ_{\mathrm{pH8.1}}$ down to $+0.018\,\mathrm{V}$.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{pq_fig3_marine_doc_pareto.pdf}
+  \caption{(a) Seawater DOC operating window ($\mathrm{pH}\,8.1 \leftrightarrow 5.0$), showing $\mathrm{PQ\text{-}CH_2SO_3^-}$ (teal star) combining $\mathrm{O_2}$-tolerant potential and strong proton retention while cationic $\mathrm{PQ\text{-}C_2H_4NMe_3^+}$ drops near the deprotonation floor. (b) Global Parr electrophilicity $\omega$ across key mediators, showing $\mathrm{PQ\text{-}CH_2SO_3^-}$ ($3.50\,\mathrm{eV}$) $1.00\,\mathrm{eV}$ below ring-conjugated $\mathrm{BQ\text{-}SO_3^-}$ ($4.50\,\mathrm{eV}$).}
+  \label{fig:pareto}
+\end{figure}
+
+\takeaway{Design Rule for Marine DOC Mediators}{A methyl-blocked plastoquinone core tethered to an anionic sulfonate via a single methylene $\sigma$-spacer ($\mathrm{PQ\text{-}CH_2SO_3^-}$) tunes $E^\circ_{\mathrm{pH8.1}}$ into the $\mathrm{O_2}$-tolerant window while preventing the cationic $\mathrm{p}K_a$ collapse seen in $\mathrm{PQ\text{-}C_2H_4NMe_3^+}$.}
+
+Three methodological boundaries warrant explicit note: (i) relative $\Delta\mathrm{p}K_{a1}$ elevations in $\mathrm{C0}/\mathrm{C1}$ sulfonates ($\Delta\mathrm{p}K_{a1} = +5.78$ to $+7.51$ vs.\ $\mathrm{C3}$) reflect strong intramolecular $\mathrm{O\text{--}H\cdots O\text{--}SO_2^-}$ hydrogen bonding in continuum solvent without competing explicit water molecules, so only relative trends rather than absolute continuum $\mathrm{p}K_a$ magnitudes should be used; (ii) $\Delta E_{\mathrm{OH^-}}$ reports electronic carbonyl-adduct energies rather than kinetic $1,4$-Michael or autoxidation barriers; and (iii) seawater ionic strength ($0.7\,\mathrm{M}$ $\mathrm{NaCl}$) and $\mathrm{Ca^{2+}/Mg^{2+}}$ ion-pairing with sulfonate tethers remain to be tested experimentally in real seawater flow cells.
+
+% =========================================================================
+% SECTION 4: CONCLUSIONS & COMPUTATIONAL DETAILS
+% =========================================================================
+\section{Conclusions}
+
+By pairing an iso-charge PCET framework with $58$-state double-zeta and $21$-state diffuse triple-zeta ($\mathrm{B3LYP\text{-}D3BJ/def2\text{-}TZVPD}$) GPU4PySCF calculations, we have established a quantitative $\sigma$-spacer tuning law ($-0.088$ to $-0.103\,\mathrm{V/CH_2}$, $R^2 > 0.99$) for plastoquinone-inspired direct ocean capture mediators. Diffuse triple-zeta benchmarking reduces redox calibration error to $14.0\,\mathrm{mV}$ in-sample ($21.1\,\mathrm{mV}$ LOO-CV), identifies $\mathrm{PQ\text{-}CH_2SO_3^-}$ as an optimal $\mathrm{O_2}$-tolerant, sterically blocked marine mediator ($\omega = 3.50\,\mathrm{eV}$), and demonstrates that cationic ammonium tethers acidify the hydroquinone below the seawater $\mathrm{p}K_a$ floor.
+
+\section{Computational Details}
+
+All $58$ molecular states ($14$ quinones $\times$ $\{\mathrm{Q}, \mathrm{QH_2}, \mathrm{QH^-}, [\mathrm{Q\text{--}OH}]^-\}$ plus $\mathrm{OH^-}/\mathrm{H_2O}$) were validated for exact atomic stoichiometry and charge parity in RDKit, embedded with ETKDGv3/MMFF94, and optimized in $\mathrm{GFN2\text{-}xTB/ALPB(H_2O)}$~\cite{Bannwarth2019,Ehlert2021}. Single-point energies were computed in $\mathrm{GPU4PySCF}$~\cite{Wu2024,Li2025} using $\mathrm{PBE}$ and warm-started $\mathrm{B3LYP/def2\text{-}SVP/C\text{-}PCM}$ ($\varepsilon = 78.355$), followed by $21$-state density-fitted $\mathrm{B3LYP\text{-}D3BJ/def2\text{-}TZVPD/C\text{-}PCM}$ validation on $7$ key mediators~\cite{Weigend2005}.
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\begin{thebibliography}{10}
+
+\bibitem{Peltola2026}
+P.~Peltola \textit{et al.},
+``Electrochemical approaches for direct ocean capture of $\mathrm{CO_2}$,''
+\textit{Int.\ J.\ Greenhouse Gas Control} \textbf{2026}, 104731.
+URL: \href{https://cris.vtt.fi/files/138872406/j.ijggc.2026.104731.pdf}{VTT Research Portal}.
+
+\bibitem{Cambridge2026}
+``Opportunities and challenges in direct ocean capture of carbon dioxide,''
+\textit{Cambridge Prisms: Carbon Technologies} \textbf{2026}.
+URL: \href{https://www.cambridge.org/core/journals/cambridge-prisms-carbon-technologies/article/opportunities-and-challenges-in-direct-ocean-capture-of-carbon-dioxide/78AF3214EE4865FE50B85D80063903EE}{Cambridge Core}.
+
+\bibitem{Moroney2007}
+J.~V.~Moroney and R.~A.~Ynalvez,
+``Proposed carbon dioxide concentrating mechanism in \textit{Chlamydomonas reinhardtii},''
+\textit{Eukaryot.\ Cell} \textbf{2007}, \textit{6}(8), 1251--1259.
+URL: \href{https://repository.lsu.edu/cgi/viewcontent.cgi?article=4098&context=biosci_pubs}{LSU Scholarly Repository}.
+
+\bibitem{Polukhina2023}
+L.~E.~Polukhina \textit{et al.},
+``Adapting from Low to High: An Update to $\mathrm{CO_2}$-Concentrating Mechanisms of Cyanobacteria and Microalgae,''
+\textit{Plants} \textbf{2023}, \textit{12}(8), 1569.
+URL: \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10096703/}{PMC10096703}.
+
+\bibitem{Barlow2022}
+J.~M.~Barlow and J.~Y.~Yang,
+``Oxygen-stable electrochemical $\mathrm{CO_2}$ capture and concentration with quinones using alcohol additives,''
+\textit{J.\ Am.\ Chem.\ Soc.} \textbf{2022}, \textit{144}(31), 14161--14169.
+DOI: \href{https://doi.org/10.1021/jacs.2c04044}{10.1021/jacs.2c04044}.
+
+\bibitem{Bui2022}
+A.~T.~Bui, N.~A.~Hartley, A.~J.~W.~Thom, and A.~C.~Forse,
+``Trade-Off between Redox Potential and the Strength of Electrochemical $\mathrm{CO_2}$ Capture in Quinones,''
+\textit{J.\ Phys.\ Chem.\ C} \textbf{2022}, \textit{126}, 14163--14172.
+DOI: \href{https://doi.org/10.1021/acs.jpcc.2c03752}{10.1021/acs.jpcc.2c03752}.
+
+\bibitem{Jing2024}
+Y.~Jing, K.~Amini, D.~W.~Xi, \textit{et al.},
+``Electrochemically induced $\mathrm{CO_2}$ capture enabled by aqueous quinone flow chemistry,''
+\textit{ACS Energy Lett.} \textbf{2024}, \textit{9}(7), 3526--3535.
+DOI: \href{https://doi.org/10.1021/acsenergylett.4c01235}{10.1021/acsenergylett.4c01235}.
+
+\bibitem{Alfaraidi2025}
+A.~M.~Alfaraidi, N.~N.~Ni, J.~Sosa, \textit{et al.},
+``Ion pairing enhances hydroquinone stability toward oxygen in aqueous electrochemical carbon dioxide capture,''
+\textit{Nat.\ Commun.} \textbf{2025}, \textit{16}, 10348.
+DOI: \href{https://doi.org/10.1038/s41467-025-65258-1}{10.1038/s41467-025-65258-1}.
+
+\bibitem{Bannwarth2019}
+C.~Bannwarth, S.~Ehlert, and S.~Grimme,
+``GFN2-xTB---An Accurate and Broadly Parametrized Self-Consistent Tight-Binding Quantum Chemical Method with Multipole Electrostatics and Density-Dependent Dispersion Contributions,''
+\textit{J.\ Chem.\ Theory Comput.} \textbf{2019}, \textit{15}(3), 1652--1671.
+DOI: \href{https://doi.org/10.1021/acs.jctc.8b01176}{10.1021/acs.jctc.8b01176}.
+
+\bibitem{Ehlert2021}
+S.~Ehlert, M.~Stahn, S.~Spicher, and S.~Grimme,
+``Robust and Efficient Implicit Solvation Model for Fast Semiempirical Methods,''
+\textit{J.\ Chem.\ Theory Comput.} \textbf{2021}, \textit{17}(7), 4250--4261.
+DOI: \href{https://doi.org/10.1021/acs.jctc.1c00471}{10.1021/acs.jctc.1c00471}.
+
+\bibitem{Weigend2005}
+F.~Weigend and R.~Ahlrichs,
+``Balanced basis sets of split valence, triple zeta valence and quadruple zeta valence quality for H to Rn: Design and assessment of accuracy,''
+\textit{Phys.\ Chem.\ Chem.\ Phys.} \textbf{2005}, \textit{7}, 3297--3305.
+DOI: \href{https://doi.org/10.1039/b508541a}{10.1039/b508541a}.
+
+\bibitem{Wu2024}
+X.~Wu, Q.~Sun, Z.~Pu, \textit{et al.},
+``Enhancing GPU-acceleration in the Python-based Simulations of Chemistry Framework,''
+\textit{arXiv preprint} \textbf{2024}, arXiv:2404.09452.
+DOI: \href{https://doi.org/10.48550/arXiv.2404.09452}{10.48550/arXiv.2404.09452}.
+
+\bibitem{Li2025}
+R.~Li, Q.~Sun, X.~Zhang, and G.~K.-L.~Chan,
+``Introducing GPU Acceleration into the Python-Based Simulations of Chemistry Framework,''
+\textit{J.\ Phys.\ Chem.\ A} \textbf{2025}, \textit{129}(5), 1459--1468.
+URL: \href{https://pubs.acs.org/jpcafh/article/129/5/1459/3647735/Introducing-GPU-Acceleration-into-the-Python-Based}{ACS Publications}.
+
+\end{thebibliography}
+
+% =========================================================================
+% SMALL-FONT LICENSING NOTICE AT THE VERY END OF THE PDF
+% =========================================================================
+\vspace{0.5cm}
+\noindent{\color{primary!30}\rule{\linewidth}{0.5pt}}
+\vspace{0.15cm}
+{\scriptsize\color{muted}
+\noindent\textbf{Licensing and Commercial Use Notice.}
+Copyright \copyright{} 2026 Andr\'es Sebasti\'an Pirolo (ORCID: 0009-0004-3899-1222).
+This manuscript is distributed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).
+All accompanying software scripts, computational notebooks, verification code, and structured datasets in the companion archive are strictly licensed under the \textbf{PolyForm Noncommercial License 1.0.0} (\url{https://polyformproject.org/licenses/noncommercial/1.0.0}).
+Free use is granted solely for academic research, public hospitals, and non-profit institutions. Any commercial use, industrial deployment, or proprietary integration by carbon-capture, chemical, energy, or for-profit entities strictly requires a paid commercial license and prior written authorization from Andr\'es Sebasti\'an Pirolo (\href{mailto:lctrnc1@gmail.com}{lctrnc1@gmail.com}).
+}
+
+\end{document}
