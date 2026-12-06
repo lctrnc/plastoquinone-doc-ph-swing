@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, dataset, or verification code in academic research, please cite it as below."
+type: software
+title: "Biomimetic Plastoquinone Sigma-Spacer Reprogramming for Electrochemical pH-Swing Direct Ocean Capture: Iso-Charge Redox Tuning, Diffuse Triple-Zeta Benchmarking, and Anionic-Cationic pKa Divergence"
+version: "1.0"
+date-released: "2026-12-02"
+authors:
+  - family-names: "Pirolo"
+    given-names: "Andrés Sebastián"
+    orcid: "https://orcid.org/0009-0004-3899-1222"
+    email: "lctrnc1@gmail.com"
+license: "PolyForm-Noncommercial-1.0.0"
+keywords:
+  - "Direct ocean capture"
+  - "Plastoquinone"
+  - "Electrochemical pH swing"
+  - "Sigma-spacer decoupling"
+  - "def2-TZVPD"
+  - "PCET"
