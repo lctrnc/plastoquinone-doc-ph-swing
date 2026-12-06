@@ -1,0 +1,24 @@
+SCIENTIFIC SCOPE & COMMERCIAL LICENSING DISCLAIMER
+==================================================
+
+Title: Biomimetic Plastoquinone Sigma-Spacer Reprogramming for Electrochemical
+pH-Swing Direct Ocean Capture: Iso-Charge Redox Tuning, Diffuse Triple-Zeta
+Benchmarking, and Anionic-Cationic pKa Divergence (Version 1.0, December 2, 2026)
+
+Author: Andrés Sebastián Pirolo (ORCID: 0009-0004-3899-1222)
+Contact: lctrnc1@gmail.com
+
+1. Computational Scope:
+   All thermodynamic values reported in this package represent stationary-state
+   ab initio DFT single-point energies (PBE and B3LYP/def2-SVP/C-PCM across 58
+   states, plus B3LYP-D3BJ/def2-TZVPD/C-PCM across 21 states on GPU4PySCF)
+   evaluated on GFN2-xTB/ALPB(H2O) geometries with exact RDKit atomic-stoichiometry
+   verification. Experimental seawater cycling, ionic-strength Ca2+/Mg2+
+   ion-pairing, and kinetic Michael-addition barriers remain for future testing.
+
+2. Commercial Restrictions:
+   Code, scripts, notebooks, and datasets are strictly governed by the PolyForm
+   Noncommercial License 1.0.0 (see LICENSE.txt). Any commercial, industrial,
+   carbon-capture, chemical, or for-profit deployment requires a paid commercial
+   license and prior written authorization from Andrés Sebastián Pirolo
+   (lctrnc1@gmail.com).
